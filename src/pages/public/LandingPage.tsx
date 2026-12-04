@@ -284,15 +284,21 @@ export const LandingPage: React.FC = () => {
           id="home"
           className="relative min-h-[1024px] bg-deep-ocean-navy text-industrial-white overflow-hidden flex items-center pt-24 pb-16"
         >
-          <div className="absolute inset-0 z-0 overflow-hidden">
+          <div className="absolute inset-0 z-0 overflow-hidden bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
             <img
-              src="https://lh3.googleusercontent.com/aida/ALJJyrBRkpmcnTZY56BAkI36Wn5Zd9cIl26XWjTUVGrZrkBj4ogUJypIorKYcm1knX6Y3TJwvjv-LyVF-jnIhubuqSnft9bASvidzUfWFeA-gJ8vq6Y0K-xNWk1jN6uq9AYQ2rJ-e_eL85oeqOR3Hx94zItgUUaTzuojhQEe1fwWIwP_Fs57plqFqRLeGMZp8eSod88zF1wTYecuxTIeKnsjYtjBBwuxX5hHIaY67QRK3NYmNbTR7xx-hVzFmIt1Iosp"
+              src="/images/hero-seaport.webp"
               alt="AI-generated aerial view of commercial seaport with cargo vessels, container cranes, and deep ocean water"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               style={{ transform: `scale(1.05) translateY(${parallaxY}px)` }}
               className="w-full h-full object-cover object-right transition-transform duration-150 ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-deep-ocean-navy via-deep-ocean-navy/85 to-deep-ocean-navy/35" />
             <div className="absolute inset-0 bg-gradient-to-t from-deep-ocean-navy via-transparent to-deep-ocean-navy/60" />
+            <span className="hidden sm:inline-block absolute bottom-4 right-4 z-10 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 border border-dark-outline-variant/70 font-label text-[11px] text-slate-grey">
+              AI-Generated Visual
+            </span>
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-gutter-lg w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -471,12 +477,17 @@ export const LandingPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
               <article className="reveal-on-scroll rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full hover:border-ocean-teal transition-colors duration-state-change">
-                <div className="h-48 overflow-hidden bg-deep-ocean-navy">
+                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrC5W2Q_F3MB8jOZ0Y0M_QBBC3aiwn2yZC_npcDqr9CEV14inL9CUGIUhzBCIOY4qSPgOhI_F0IH-E0aHL3CaNtMV9iLoLez4ikI3yO-xckFwWta7s7Kc9Ev-OTfQkmGplFVE7wK1WKC3WfqWzgsACIn9losn_57oFOhyOya-t-scCD1rUZyuaga-H1tdopwahtvmwZPPszY1BIGrmNDKlKcYAo43o43Pq_QrVhy1CxQUYCu01tgkVUNGBkxzfk"
+                    src="/images/waiting-vessels.webp"
                     alt="AI-generated illustration of cargo vessels waiting at anchor offshore"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
+                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
+                    AI-Generated
+                  </span>
                 </div>
                 <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
                   <div className="w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary">
@@ -492,12 +503,17 @@ export const LandingPage: React.FC = () => {
               </article>
 
               <article className="reveal-on-scroll rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full hover:border-ocean-teal transition-colors duration-state-change">
-                <div className="h-48 overflow-hidden bg-deep-ocean-navy">
+                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrDHfvs30j9QHGgQayta42RgOVag14-Fe8OXSG6Z_BkTJnUQoXtPHkpOYYY5Jt5GONY-WKZKvbqMKK57EojEIk2pAMuSNANZR0_kH66xvjcoYHMSsNhsn0dkbt3GFUaSXsYLUMsGrvJpI1mo1be1IZMOo50o1WjnuH4Z9txZTqyJGBWlBXX878y9wktQRDsV92MQZ1SnHITsHskpTd88j73Z3zdbd6x_RvGdvFXl-dA0OZl8rwuGaEPNIHyUflT-"
+                    src="/images/gantry-cranes.webp"
                     alt="AI-generated illustration of industrial gantry cranes along a seaport berth"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
+                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
+                    AI-Generated
+                  </span>
                 </div>
                 <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
                   <div className="w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary">
@@ -513,12 +529,17 @@ export const LandingPage: React.FC = () => {
               </article>
 
               <article className="reveal-on-scroll rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full hover:border-ocean-teal transition-colors duration-state-change">
-                <div className="h-48 overflow-hidden bg-deep-ocean-navy">
+                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrDlFItThAxfkQgLX-VBJ1UIzQyvORs2m13dCRtKT1XgvQwcTe4CYl3mhGJsobas6-ZLj0p4plOo2m79cxLBt1BMXwvBN1iYMdY3Sq80Eap5QYx-G8uCcJSMUtNokS40sjGKDJe5mlbsdEuF35ygs4KYnPGBWxuw9rVi-qjSO_UqQv8H_E0avatKLwAaqupumUrxJ_2sjCsOiPcle8H6T_KbPZce2N7BeC8KGzOXLkqYotjSWbRFHDgV45EvZRA"
+                    src="/images/container-terminal.webp"
                     alt="AI-generated illustration of stacked shipping containers and logistics trucks in terminal yard"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
+                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
+                    AI-Generated
+                  </span>
                 </div>
                 <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
                   <div className="w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary">
@@ -1323,12 +1344,17 @@ export const LandingPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
               <article className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full">
-                <div className="h-44 overflow-hidden bg-deep-ocean-navy">
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrC5Lj3weSC-to0_fqfzh5ZcrIM6NOc2mEfcW6r0zVgSMTfl7hXlEqf1d3a1l3GqaV9Mb748_IiALQncU31tSADsDncsVFd5krEGg9xoQzm3WwFTVMHTSiro4PtqWicGkg2rodKftdnzWugJiiLD4W8PU34u_xJm1-s0VF_5uKOIRL-Vg0IR4yJJfduOTNtTzOptdIAsqakmD4gnERTAYXy6VglC9cSAr7MgjhlQgUVpUARqeH69QxZpmrI1SwzvF5w"
+                    src="/images/private-jetty.webp"
                     alt="AI-generated illustration of a private industrial river jetty in Bangladesh"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
+                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
+                    AI-Generated
+                  </span>
                 </div>
                 <div className="p-gutter-md flex-1 flex flex-col justify-between gap-2">
                   <h3 className="font-headline text-title-md text-light-on-surface">
@@ -1342,12 +1368,17 @@ export const LandingPage: React.FC = () => {
               </article>
 
               <article className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full">
-                <div className="h-44 overflow-hidden bg-deep-ocean-navy">
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrDjUyHEV0YdzwWHy36iThMGJZV4INvNG-M8r2Gk-u7sgHZmy4W22pAim4KEtvguft51tMdpvdF7RnHuWN4xsny0Nacx_TbHyMB6xFS42EKcUSL-u2G4uZ4sBvyjomCPekK6QeP_panenqh0UiWUIdiXcWZ4oOt0nPF1JuJjcqMY2MsMDnwwyw8Uq3pL7QP-30z_FciCYbjRl6u2m9BCGe1wtmZsNBCPT_z_0Rdh3vW96wvHF_5x2iCKl9IIBC9eZhdO0w"
+                    src="/images/inland-terminal.webp"
                     alt="AI-generated illustration of an inland cargo terminal and container depot"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
+                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
+                    AI-Generated
+                  </span>
                 </div>
                 <div className="p-gutter-md flex-1 flex flex-col justify-between gap-2">
                   <h3 className="font-headline text-title-md text-light-on-surface">
@@ -1360,10 +1391,12 @@ export const LandingPage: React.FC = () => {
               </article>
 
               <article className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full">
-                <div className="h-44 overflow-hidden bg-deep-ocean-navy">
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrD9NmDdEvXdUsTg_GMivoCkTBPDipwDoSBStgW3byjMsWt9EbNHJR69JDrbf4w96Vim-34N7N4Jd1-o9TPTaFtBjkzObdcYP42xeIyQ6BJlnLe_HSsoSgnnlAHLwWEHw6HGUejPjrrSrazBOg5CqcaqxHqfGlrTtAGT0hWFnoVeeFKSWW5Dey-hLuiE_QE3g1D-QOvidNfJorxcdakNHgd2Qyq0CGoFtF8kVnawCW-0ekgwMbdNinpKclb9Cu2dVXZxi4zR"
-                    alt="AI-generated illustration of coastal cargo vessel navigating river-sea waters"
+                    src="/images/coastal-vessel.webp"
+                    alt="Coastal general cargo vessel navigating river waters (CC BY-SA 4.0, Alexxx1979)"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -1379,10 +1412,12 @@ export const LandingPage: React.FC = () => {
               </article>
 
               <article className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full">
-                <div className="h-44 overflow-hidden bg-deep-ocean-navy">
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrAf8a6S_C2KDaX70mjwjIA6VY6sVFZKEkM5DvLOgSw0orALJ9gHzxJL7luctuT3kXu2DHb4GIQpEL_Uv4Th3AGPkFpH9dMf2Z1AZmuZ-MeNVG7zLMwoIqk6v-9ZLpXqJosH7ehUQ5bq5mQgFWKKvnrJx0YmjpE4eWjzSHdV_tTLyoSjILpiRJ9lHNFkfrtmeKUIhGJpHt0uwE2fK6D7440hwWxtWBqWkbtoFiyLU9GNVZV2g7AnUGmpkY4Yj90R7N7MqbZX"
-                    alt="AI-generated illustration of an industrial bulk cargo handling terminal"
+                    src="/images/bulk-cargo-terminal.webp"
+                    alt="Industrial bulk cargo unloader cranes at terminal quay (CC BY-SA 4.0, AgainErick)"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -1476,10 +1511,12 @@ export const LandingPage: React.FC = () => {
 
         {/* 14. FINAL CALL-TO-ACTION SECTION */}
         <section className="relative bg-deep-ocean-navy text-industrial-white py-section-lg overflow-hidden">
-          <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-deep-ocean-navy via-maritime-blue to-deep-ocean-navy">
             <img
-              src="https://lh3.googleusercontent.com/aida/ALJJyrAobcVAcA_SNdVLUmJfIsicOw6SbflbtBFlWpKBH8oUVhUNiRwa7kYStQAovCteqUFfJbflvopI9dEOWapiEFo_IZgJUZDNhTsbjplPd543bJ79pzz_i8W4iU-hKY5NPMiWrDt0WJipFodam-XPg7kwJWZIFI8vjIxHLSNRaakaJLnWSp_5AqZ79po5latzZ28_E-p9jhgWdYDm1OZLhU5P8G1hrn38qZjkFzGKpiz8fwZ2-qlMJPI7ag"
-              alt="AI-generated illustration of a commercial cargo vessel approaching an industrial terminal at dawn"
+              src="/images/cta-seaport.webp"
+              alt="Commercial container vessel approaching a seaport terminal at dusk (CC BY-SA 2.0, Eric Kilby)"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-deep-ocean-navy/80" />
@@ -1604,7 +1641,8 @@ export const LandingPage: React.FC = () => {
               </span>
               <p className="text-body-sm text-slate-grey">
                 Aethermind 2026 National Innovation Challenge preliminary-round static UI prototype.
-                Photography on this page is AI-generated placeholder imagery.
+                Visuals labelled &ldquo;AI-Generated&rdquo; are synthetic placeholders; remaining
+                terminal photos are CC BY-SA licensed via Wikimedia Commons (see README).
               </p>
             </div>
           </div>

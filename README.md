@@ -99,11 +99,26 @@ For static deployment on **Vercel**, `vercel.json` is included to rewrite SPA ro
 
 ---
 
-## AI Tools & External Libraries Disclosure
+## AI Tools, Image Sources & Licenses Disclosure
 
 - **External Libraries:** `react`, `react-dom`, `react-router-dom`, `lucide-react`, `recharts`, `tailwindcss`.
-- **Visual Assets:** Seaport and terminal photographs displayed on the public landing page are AI-generated placeholder images carried over from the initial design mockup (`lh3.googleusercontent.com/aida/...`), supplemented by custom inline SVG illustrations for the BondorFlow logo and 2D Virtual Terminal Simulator.
-- **AI Coding Assistance:** Used during frontend component scaffolding and TypeScript/Tailwind assembly.
+- **AI Coding Assistance:** Used during frontend component scaffolding, TypeScript/Tailwind assembly, and static asset optimization.
+- **Locally Hosted Landing Page Images (`public/images/*.webp`):**
+  The original Google AIDA image URLs were non-public/authenticated (`accounts.google.com` redirects) and were replaced with locally hosted, WebP-optimized static assets in `public/images/` (compiled into `dist/images/`):
+
+| Local Asset | Subject | Source &amp; Attribution | License / Status |
+| :--- | :--- | :--- | :--- |
+| `/images/hero-seaport.webp` | Aerial commercial seaport &amp; gantry cranes | Generated via Antigravity `generate_image` | AI-Generated (Visibly labelled in UI) |
+| `/images/waiting-vessels.webp` | Cargo vessels waiting offshore | Generated via Antigravity `generate_image` | AI-Generated (Visibly labelled in UI) |
+| `/images/gantry-cranes.webp` | Industrial ship-to-shore gantry cranes | Generated via Antigravity `generate_image` | AI-Generated (Visibly labelled in UI) |
+| `/images/container-terminal.webp` | Container yard &amp; terminal haulage | Generated via Antigravity `generate_image` | AI-Generated (Visibly labelled in UI) |
+| `/images/private-jetty.webp` | Bangladeshi-style industrial river jetty | Generated via Antigravity `generate_image` | AI-Generated (Visibly labelled in UI) |
+| `/images/inland-terminal.webp` | Inland river cargo terminal &amp; depot | Generated via Antigravity `generate_image` | AI-Generated (Visibly labelled in UI) |
+| `/images/coastal-vessel.webp` | General cargo vessel on river waters | Wikimedia Commons (*Volgo-Balt 205*, Alexxx1979) | CC BY-SA 4.0 |
+| `/images/bulk-cargo-terminal.webp` | Bulk cargo terminal unloader cranes | Wikimedia Commons (*Rotterdam EBS cranes*, AgainErick) | CC BY-SA 4.0 |
+| `/images/cta-seaport.webp` | Container vessel at seaport at dusk | Wikimedia Commons (*Port Jersey sunset*, Eric Kilby) | CC BY-SA 2.0 |
+
+- **Inline Vector Assets:** Custom SVG illustrations for the BondorFlow logo (`BrandLogo.tsx`) and 2D Virtual Terminal Simulator (`Terminal2DVisualizer.tsx`).
 
 ---
 
