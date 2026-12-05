@@ -296,9 +296,6 @@ export const LandingPage: React.FC = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-deep-ocean-navy via-deep-ocean-navy/85 to-deep-ocean-navy/35" />
             <div className="absolute inset-0 bg-gradient-to-t from-deep-ocean-navy via-transparent to-deep-ocean-navy/60" />
-            <span className="hidden sm:inline-block absolute bottom-4 right-4 z-10 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 border border-dark-outline-variant/70 font-label text-[11px] text-slate-grey">
-              AI-Generated Visual
-            </span>
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-gutter-lg w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -485,9 +482,6 @@ export const LandingPage: React.FC = () => {
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
-                    AI-Generated
-                  </span>
                 </div>
                 <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
                   <div className="w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary">
@@ -511,9 +505,6 @@ export const LandingPage: React.FC = () => {
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
-                    AI-Generated
-                  </span>
                 </div>
                 <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
                   <div className="w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary">
@@ -537,9 +528,6 @@ export const LandingPage: React.FC = () => {
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
-                    AI-Generated
-                  </span>
                 </div>
                 <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
                   <div className="w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary">
@@ -1352,9 +1340,6 @@ export const LandingPage: React.FC = () => {
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
-                    AI-Generated
-                  </span>
                 </div>
                 <div className="p-gutter-md flex-1 flex flex-col justify-between gap-2">
                   <h3 className="font-headline text-title-md text-light-on-surface">
@@ -1376,9 +1361,6 @@ export const LandingPage: React.FC = () => {
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-deep-ocean-navy/80 font-label text-[10px] text-slate-grey">
-                    AI-Generated
-                  </span>
                 </div>
                 <div className="p-gutter-md flex-1 flex flex-col justify-between gap-2">
                   <h3 className="font-headline text-title-md text-light-on-surface">
