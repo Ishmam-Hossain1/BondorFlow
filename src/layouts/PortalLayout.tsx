@@ -216,14 +216,7 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({ role }) => {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="hidden sm:flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-sm bg-deep-ocean-navy text-turquoise-accent font-label text-label-sm">
-                DEMO MODE
-              </span>
-              <span className="text-body-sm text-light-on-surface-variant truncate">
-                Preliminary UI Prototype · Illustrative Mock Data
-              </span>
-            </div>
+
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">

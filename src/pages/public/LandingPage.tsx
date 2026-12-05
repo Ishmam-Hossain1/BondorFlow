@@ -1640,17 +1640,17 @@ export const LandingPage: React.FC = () => {
                 Prototype Disclosure
               </span>
               <p className="text-body-sm text-slate-grey">
-                Aethermind 2026 National Innovation Challenge preliminary-round static UI prototype.
-                Visuals labelled &ldquo;AI-Generated&rdquo; are synthetic placeholders; remaining
-                terminal photos are CC BY-SA licensed via Wikimedia Commons (see README).
+                Transforming maritime operations through intelligent
+                vessel scheduling, efficient berth allocation and
+                data-driven terminal management.
               </p>
             </div>
           </div>
 
           <div className="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-slate-grey">
-            <span>© 2026 BondorFlow Maritime Technologies. Preliminary Hackathon Prototype.</span>
+            <span>© 2026 BondorFlow Maritime Technologies.</span>
             <span className="font-label text-label-sm text-slate-grey">
-              Frontend-Only Illustrative Mockup
+              Intelligent Maritime Operations
             </span>
           </div>
         </div>

@@ -1,334 +1,40 @@
 import React, { useState } from 'react';
-import {
-  Sparkles,
-  AlertTriangle,
-  CheckCircle2,
-  RefreshCw,
-  CalendarClock,
-  ShieldAlert,
-} from 'lucide-react';
-import {
-  CONVENTIONAL_SCHEDULE,
-  OPTIMIZED_SCHEDULE,
-  MOCK_ADAPTIVE_RESCHEDULING,
-} from '../../mock-data/schedules';
-import { StatusBadge } from '../../components/StatusBadge';
+import { CalendarClock, RefreshCw, AlertTriangle } from 'lucide-react';
+import { CONVENTIONAL_SCHEDULE, OPTIMIZED_SCHEDULE, MOCK_ADAPTIVE_RESCHEDULING } from '../../mock-data/schedules';
+import { MOCK_BERTHS } from '../../mock-data/terminals';
 import { DemoBanner } from '../../components/DemoBanner';
 
-const BERTHS = ['Jetty B-01', 'Jetty B-02', 'Jetty B-03', 'Jetty B-04'];
-const HOURS = [6, 8, 10, 12, 14, 16, 18, 20, 22];
-
-function formatHour(h: number): string {
-  const whole = Math.floor(h);
-  const mins = Math.round((h - whole) * 60);
-  return `${String(whole).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
-}
+const berths = MOCK_BERTHS.filter(b => b.terminalId === 'TRM-01');
+const hours = [6,8,10,12,14,16,18,20,22];
+const panel = 'rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5';
+const rate = 5000;
+const fmt = (h: number) => { const m = Math.round(h*60); return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`; };
+const money = (n: number) => `BDT ${Math.round(n).toLocaleString('en-IN')}`;
+const total = (s: typeof CONVENTIONAL_SCHEDULE) => s.slots.reduce((a,v)=>a+v.waitHours,0);
+const baseline = total(CONVENTIONAL_SCHEDULE), proposed = total(OPTIMIZED_SCHEDULE);
+const warnings: Record<string,string> = {'CS-2':'Overlap; grain berth required','CS-5':'Overlap; container berth required','CS-6':'Aggregate incompatible with grain berth'};
 
 export const IntelligentScheduling: React.FC = () => {
-  const [mode, setMode] = useState<'conventional' | 'optimized'>('conventional');
-  const [adaptiveApproved, setAdaptiveApproved] = useState(false);
-
-  const activeScenario =
-    mode === 'optimized' ? OPTIMIZED_SCHEDULE : CONVENTIONAL_SCHEDULE;
-
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="font-label text-label-sm uppercase text-light-primary">
-            Gantt Timeline &amp; Decision Support
-          </span>
-          <h1 className="font-headline text-headline-lg-mobile sm:text-headline-md text-light-on-surface mt-0.5">
-            Intelligent Scheduling &amp; Adaptive Rescheduling
-          </h1>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() =>
-              setMode(mode === 'conventional' ? 'optimized' : 'conventional')
-            }
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-deep-ocean-navy text-turquoise-accent hover:bg-maritime-blue font-label text-label-lg transition-colors"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>
-              {mode === 'conventional'
-                ? 'Optimize Schedule (Demo)'
-                : 'View Conventional Baseline'}
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <DemoBanner message="Illustrative Schedule Recommendations Only: Switching modes toggles between two predefined static mock schedules. No optimization algorithm is executed, and all recommendations are subject to terminal operator approval." />
-
-      {/* Scenario KPI Comparison Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
-          <span className="font-label text-label-sm uppercase text-light-outline block">
-            Active Scenario
-          </span>
-          <span className="font-headline text-title-md text-light-on-surface mt-1 block">
-            {mode === 'optimized' ? 'Proposed Optimized' : 'Conventional Queue'}
-          </span>
-        </div>
-        <div className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
-          <span className="font-label text-label-sm uppercase text-light-outline block">
-            Modeled Avg. Wait
-          </span>
-          <span
-            className={`font-headline text-headline-md tabular-nums mt-1 block ${
-              mode === 'optimized' ? 'text-light-primary' : 'text-warning'
-            }`}
-          >
-            {activeScenario.avgWaitHours}
-          </span>
-        </div>
-        <div className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
-          <span className="font-label text-label-sm uppercase text-light-outline block">
-            Conflict Indicators
-          </span>
-          <span
-            className={`font-headline text-headline-md tabular-nums mt-1 block ${
-              activeScenario.conflictsCount > 0 ? 'text-light-error' : 'text-success'
-            }`}
-          >
-            {activeScenario.conflictsCount} Conflicts
-          </span>
-        </div>
-        <div className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
-          <span className="font-label text-label-sm uppercase text-light-outline block">
-            Berth Utilization
-          </span>
-          <span className="font-headline text-headline-md text-light-primary tabular-nums mt-1 block">
-            {activeScenario.berthUtilization}
-          </span>
-        </div>
-      </div>
-
-      {/* Gantt-Style Timeline */}
-      <div className="rounded-lg border border-dark-outline-variant bg-deep-ocean-navy text-industrial-white p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dark-outline-variant pb-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <CalendarClock className="w-4 h-4 text-turquoise-accent" />
-              <h2 className="font-headline text-title-lg text-industrial-white">
-                {activeScenario.label}
-              </h2>
-            </div>
-            <p className="text-body-sm text-slate-grey mt-0.5">
-              {activeScenario.summaryNote}
-            </p>
-          </div>
-          <span className="px-2.5 py-1 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant font-label text-label-sm text-turquoise-accent">
-            Subject to Operator Approval
-          </span>
-        </div>
-
-        <div className="overflow-x-auto">
-          <div className="min-w-[720px] space-y-3">
-            {/* Hour Header */}
-            <div className="grid grid-cols-12 gap-3 text-[11px] font-mono text-slate-grey">
-              <div className="col-span-2">BERTH</div>
-              <div className="col-span-10 flex justify-between px-1">
-                {HOURS.map((h) => (
-                  <span key={h}>{formatHour(h)}</span>
-                ))}
-              </div>
-            </div>
-
-            {/* Berth Rows */}
-            {BERTHS.map((berth) => {
-              const slots = activeScenario.slots.filter((s) => s.berth === berth);
-              return (
-                <div key={berth} className="grid grid-cols-12 items-center gap-3">
-                  <div className="col-span-2 font-label text-label-sm text-industrial-white">
-                    {berth}
-                  </div>
-                  <div className="col-span-10 h-14 rounded bg-dark-surface-container-lowest border border-dark-outline-variant relative overflow-hidden">
-                    {slots.map((slot) => {
-                      const leftPct = Math.max(((slot.startHour - 6) / 16) * 100, 0);
-                      const widthPct = Math.min(
-                        (slot.durationHours / 16) * 100,
-                        100 - leftPct
-                      );
-                      const bgClass =
-                        slot.colorVariant === 'warning'
-                          ? 'bg-warning/90 text-deep-ocean-navy border border-warning'
-                          : slot.colorVariant === 'turquoise'
-                            ? 'bg-turquoise-accent text-deep-ocean-navy'
-                            : slot.colorVariant === 'maritime'
-                              ? 'bg-maritime-blue text-industrial-white border border-ocean-teal/60'
-                              : 'bg-light-primary text-industrial-white';
-
-                      return (
-                        <div
-                          key={slot.id}
-                          style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
-                          className={`absolute top-1.5 bottom-1.5 rounded-sm px-2.5 flex flex-col justify-center overflow-hidden ${bgClass}`}
-                        >
-                          <div className="flex items-center justify-between gap-1 text-[11px] font-bold truncate">
-                            <span className="truncate">{slot.vesselName}</span>
-                            {slot.status === 'Conflict Warning' && (
-                              <AlertTriangle className="w-3 h-3 shrink-0" />
-                            )}
-                          </div>
-                          <div className="text-[10px] opacity-90 truncate tabular-nums">
-                            {formatHour(slot.startHour)}–
-                            {formatHour(slot.startHour + slot.durationHours)} ({slot.durationHours}h
-                            unload · wait {slot.waitHours}h)
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Suggested Appointment Adjustments Table */}
-      <div className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-light-outline-variant flex items-center justify-between">
-          <h2 className="font-headline text-title-lg text-light-on-surface">
-            Slot Allocation &amp; Conflict Breakdown ({mode === 'optimized' ? 'Optimized' : 'Conventional'})
-          </h2>
-          <span className="font-label text-label-sm text-light-outline">
-            Illustrative Mock Parameters
-          </span>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-light-surface-container-low border-b border-light-outline-variant">
-                <th className="px-4 py-3 font-label text-label-sm uppercase text-light-outline">
-                  Vessel
-                </th>
-                <th className="px-4 py-3 font-label text-label-sm uppercase text-light-outline">
-                  Berth
-                </th>
-                <th className="px-4 py-3 font-label text-label-sm uppercase text-light-outline">
-                  Window (BST)
-                </th>
-                <th className="px-4 py-3 font-label text-label-sm uppercase text-light-outline">
-                  Est. Unloading
-                </th>
-                <th className="px-4 py-3 font-label text-label-sm uppercase text-light-outline">
-                  Est. Wait
-                </th>
-                <th className="px-4 py-3 font-label text-label-sm uppercase text-light-outline">
-                  Indicator
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-light-outline-variant">
-              {activeScenario.slots.map((slot) => (
-                <tr key={slot.id}>
-                  <td className="px-4 py-3 text-body-sm font-medium text-light-on-surface">
-                    {slot.vesselName}
-                    <div className="text-[11px] text-light-outline">{slot.cargoSummary}</div>
-                  </td>
-                  <td className="px-4 py-3 text-body-sm text-light-on-surface-variant">
-                    {slot.berth}
-                  </td>
-                  <td className="px-4 py-3 text-body-sm tabular-nums text-light-on-surface-variant">
-                    {formatHour(slot.startHour)} – {formatHour(slot.startHour + slot.durationHours)}
-                  </td>
-                  <td className="px-4 py-3 text-body-sm tabular-nums text-light-on-surface">
-                    {slot.durationHours} hrs
-                  </td>
-                  <td className="px-4 py-3 text-body-sm tabular-nums text-light-on-surface">
-                    {slot.waitHours} hrs
-                  </td>
-                  <td className="px-4 py-3">
-                    <StatusBadge label={slot.status} dot />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Adaptive Rescheduling Demonstration */}
-      <div className="rounded-lg border border-warning/50 bg-light-surface-container-lowest p-5 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md bg-warning/15 text-warning flex items-center justify-center shrink-0">
-              <RefreshCw className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="font-headline text-title-lg text-light-on-surface">
-                  Adaptive Rescheduling Demonstration
-                </h2>
-                <StatusBadge label={adaptiveApproved ? 'Operator Approved (Demo)' : 'Pending Operator Review'} />
-              </div>
-              <p className="text-body-sm text-light-on-surface-variant mt-0.5">
-                Simulates how BondorFlow surfaces revised berth adjustments when an operational delay occurs.
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setAdaptiveApproved(!adaptiveApproved)}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded font-label text-label-sm transition-colors ${
-              adaptiveApproved
-                ? 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface'
-                : 'bg-deep-ocean-navy text-turquoise-accent hover:bg-maritime-blue'
-            }`}
-          >
-            {adaptiveApproved ? (
-              <>
-                <ShieldAlert className="w-4 h-4" />
-                <span>Reset Delay Proposal</span>
-              </>
-            ) : (
-              <>
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Approve Revised Schedule (Mock)</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-body-sm">
-          <div className="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
-            <span className="font-label text-[11px] uppercase text-light-outline block mb-1">
-              Fictional Delay Trigger
-            </span>
-            <p className="font-medium text-light-on-surface">
-              {MOCK_ADAPTIVE_RESCHEDULING.triggerEvent}
-            </p>
-            <p className="text-warning font-medium mt-1">
-              {MOCK_ADAPTIVE_RESCHEDULING.affectedVessel} · {MOCK_ADAPTIVE_RESCHEDULING.delayReported}
-            </p>
-          </div>
-          <div className="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
-            <span className="font-label text-[11px] uppercase text-light-outline block mb-1">
-              Original Baseline Slot
-            </span>
-            <p className="font-medium text-light-on-surface">
-              {MOCK_ADAPTIVE_RESCHEDULING.originalSlot}
-            </p>
-          </div>
-          <div className="p-3.5 rounded bg-ocean-teal/5 border border-ocean-teal/40">
-            <span className="font-label text-[11px] uppercase text-light-primary block mb-1">
-              Proposed Revised Adjustment (Illustrative)
-            </span>
-            <p className="font-medium text-light-on-surface">
-              {MOCK_ADAPTIVE_RESCHEDULING.proposedRevisedSlot}
-            </p>
-            <p className="text-[12px] text-light-primary mt-1">
-              {MOCK_ADAPTIVE_RESCHEDULING.cascadePrevented}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  const [mode,setMode] = useState<'conventional'|'optimized'>('conventional');
+  const [review,setReview] = useState<'pending'|'approved'|'rejected'>('pending');
+  const optimized = mode === 'optimized';
+  const scenario = optimized ? OPTIMIZED_SCHEDULE : CONVENTIONAL_SCHEDULE;
+  const workload = scenario.slots.reduce((a,v)=>a+v.durationHours,0);
+  const capacity = berths.filter(b=>b.status !== 'Maintenance').length*16;
+  return <div className="space-y-6">
+    <header><span className="font-label text-label-sm uppercase text-light-primary">Operations / Decision support</span><h1 className="font-headline text-headline-lg-mobile sm:text-headline-md">Intelligent Scheduling &amp; Adaptive Rescheduling</h1><p className="text-body-sm text-light-outline">Chattogram · Fictional seaport terminal · 06:00–22:00 BST</p></header>
+    <DemoBanner message="Static illustrative scenarios only. No live AI, optimization or real operational approval. Vessel size, equipment and turnaround compatibility require operator verification." />
+    <div className="flex flex-wrap gap-2" aria-label="Schedule scenario">{(['conventional','optimized'] as const).map(m=><button key={m} type="button" aria-pressed={mode===m} onClick={()=>setMode(m)} className={`rounded px-4 py-2 font-medium ${mode===m?'bg-deep-ocean-navy text-turquoise-accent':'border border-light-outline-variant bg-white'}`}>{m==='conventional'?'Conventional requests':'Proposed schedule'}</button>)}</div>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[['Average planned wait',`${(total(scenario)/scenario.slots.length).toFixed(2)} h`,'Six fictional vessels'],['Berth overlaps',String(scenario.conflictsCount),optimized?'No time overlaps':'Infeasible requests'],['Total planned wait',`${total(scenario).toFixed(2)} h`,'Arrival to unloading start'],['Workload / capacity',`${(workload/capacity*100).toFixed(1)}%`,`${workload} / ${capacity} berth-hours`]].map(([label,value,note])=><div key={label} className={panel}><p className="text-label-sm uppercase text-light-outline">{label}</p><p className="font-headline text-headline-md text-light-primary">{value}</p><p className="text-xs text-light-outline">{note}</p></div>)}</div>
+    <section className="rounded-lg bg-deep-ocean-navy text-industrial-white p-5 space-y-3"><h2 className="flex gap-2 items-center font-headline text-title-lg"><CalendarClock className="w-5 h-5 text-turquoise-accent"/>{scenario.label}</h2><p className="text-body-sm text-slate-grey">{scenario.summaryNote}</p>
+      <div className="overflow-x-auto"><div className="min-w-[950px] space-y-2"><div className="flex"><div className="w-32 shrink-0"/><div className="relative flex-1 h-6">{hours.map(h=><span key={h} className="absolute text-xs text-slate-grey -translate-x-1/2" style={{left:`${(h-6)/16*100}%`}}>{fmt(h)}</span>)}</div></div>
+      {berths.map(b=><div key={b.id} className="flex items-center gap-2"><div className="w-32 shrink-0 text-sm">{b.code}<div className="text-[10px] text-slate-grey">{b.supportedCargo}</div></div><div className="relative flex-1 h-24 rounded border border-dark-outline-variant bg-dark-surface-container-lowest">{hours.map(h=><div key={h} className="absolute top-0 bottom-0 border-l border-white/10" style={{left:`${(h-6)/16*100}%`}}/>)}{b.status==='Maintenance'&&<div className="absolute inset-0 grid place-items-center bg-white/10 text-slate-grey">Maintenance — unavailable</div>}{scenario.slots.filter(s=>s.berth===b.code).map((s,i)=><div key={s.id} title={warnings[s.id]||s.vesselName} className={`absolute rounded px-2 py-1 overflow-hidden text-xs ${warnings[s.id]?'bg-warning text-deep-ocean-navy':'bg-turquoise-accent text-deep-ocean-navy'}`} style={{left:`${(s.startHour-6)/16*100}%`,width:`${s.durationHours/16*100}%`,top:5+i*43,height:40}}><div className="font-bold truncate">{s.vesselName}</div><div className="truncate">{fmt(s.startHour)}–{fmt(s.startHour+s.durationHours)}{warnings[s.id]?' ⚠':''}</div></div>)}</div></div>)}
+      </div></div><p className="text-xs text-slate-grey">Turquoise: assigned slot · Amber: overlap or cargo warning · Separate tracks expose overlapping requests.</p>
+    </section>
+    <section className={panel}><h2 className="font-headline text-title-lg mb-2">Vessel schedule breakdown</h2><p className="text-sm text-light-outline mb-3">Arrival times are identical in both scenarios.</p><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead className="bg-light-surface-container-low"><tr>{['Vessel / cargo','Berth','Arrival','Start–end','Wait','Indicator'].map(h=><th key={h} className="p-3">{h}</th>)}</tr></thead><tbody>{scenario.slots.map(s=><tr key={s.id} className="border-b border-light-outline-variant"><td className="p-3 font-medium">{s.vesselName}<div className="text-xs text-light-outline">{s.cargoSummary}</div></td><td className="p-3">{s.berth}</td><td className="p-3">{fmt(s.arrivalHour)}</td><td className="p-3 whitespace-nowrap">{fmt(s.startHour)}–{fmt(s.startHour+s.durationHours)}</td><td className="p-3">{Math.round(s.waitHours*60)} min</td><td className="p-3">{warnings[s.id]||'Planned slot'}</td></tr>)}</tbody></table></div></section>
+    <section className={panel}><h2 className="font-headline text-title-lg">Scenario comparison</h2><p className="text-sm text-light-outline">Total planned waiting hours · assumed uniform rate {money(rate)}/hour</p><div className="space-y-3 my-4">{[['Conventional requests',baseline],['Proposed schedule',proposed]].map(([label,v])=><div key={label}><div className="flex justify-between text-sm"><span>{label}</span><strong>{Number(v).toFixed(2)} h · {money(Number(v)*rate)}</strong></div><div className="h-4 rounded bg-light-surface-container-low overflow-hidden"><div className={label==='Conventional requests'?'h-full bg-warning':'h-full bg-ocean-teal'} style={{width:`${Number(v)/baseline*100}%`}}/></div></div>)}</div><div className="grid sm:grid-cols-2 gap-3"><div><p className="text-sm text-light-outline">Planned wait difference</p><strong className="text-2xl text-light-primary">{((baseline-proposed)/baseline*100).toFixed(1)}%</strong></div><div><p className="text-sm text-light-outline">Illustrative cost difference</p><strong className="text-2xl text-light-primary">{money((baseline-proposed)*rate)}</strong></div></div><p className="mt-3 text-xs text-light-outline">The conventional requests are infeasible; this is not a validated savings estimate or operational baseline. Rate is a fictional assumption specific to this demo.</p></section>
+    <section className={`${panel} space-y-4 border-warning/50`}><h2 className="flex items-center gap-2 font-headline text-title-lg"><RefreshCw className="w-5 h-5 text-warning"/>Adaptive Rescheduling</h2><p className="text-sm text-light-outline">Independent fictional disruption of the proposed schedule.</p><div className="rounded bg-warning/10 p-4"><div className="flex items-center gap-2 font-medium"><AlertTriangle className="w-5 h-5 text-warning"/>{MOCK_ADAPTIVE_RESCHEDULING.triggerEvent}</div><p>MV Meghna Star · B-01 · +90 min</p><p className="text-2xl font-bold mt-2">13:45 → 15:15</p><p className="text-sm">Teesta's original 15:00 start now overlaps by 15 minutes.</p></div>
+    <div className="overflow-x-auto"><div className="min-w-[540px] space-y-2"><div className="flex justify-between text-xs">{[13,14,15,16,17,18,19,20].map(h=><span key={h}>{fmt(h)}</span>)}</div>{[{label:'Meghna extended',start:13,end:15.25,color:'bg-warning'},{label:'Teesta original',start:15,end:19,color:'bg-warning/50'},{label:'Teesta revised',start:15.25,end:19.25,color:'bg-turquoise-accent'}].map(r=><div key={r.label} className="relative h-9 rounded bg-light-surface-container-low"><div className={`absolute h-full rounded flex items-center px-2 text-xs font-medium ${r.color}`} style={{left:`${(r.start-13)/7*100}%`,width:`${(r.end-r.start)/7*100}%`}}>{r.label}</div></div>)}</div></div>
+    <h3 className="font-medium">Compare alternatives for MV Teesta Barges 04</h3><div className="divide-y divide-light-outline-variant border border-light-outline-variant rounded">{[['Keep B-01 (proposed)','15:15–19:15 · +15 min; compatible bulk berth'],['B-02 / B-05','Container berths — incompatible'],['B-03','Steel/general berth — aggregate compatibility not established'],['B-04','Grain berth; occupied until 17:45'],['B-06','Maintenance — unavailable']].map(([a,b],i)=><div key={a} className={`p-3 ${i===0?'bg-ocean-teal/10':''}`}><strong className="text-sm">{a}</strong><p className="text-sm text-light-outline">{b}</p></div>)}</div><p>Additional illustrative waiting cost: <strong>{money(rate*.25)}</strong> · assumes immediate berth turnaround.</p><p aria-live="polite" className="font-medium">Review status: {review==='pending'?'Pending operator review':review==='approved'?'Approved (mock)':'Rejected (mock)'}</p><div className="flex flex-wrap gap-2">{review==='pending'?<><button type="button" className="rounded border border-light-outline-variant px-4 py-2" onClick={()=>setReview('rejected')}>Reject proposal</button><button type="button" className="rounded bg-deep-ocean-navy text-turquoise-accent px-4 py-2" onClick={()=>setReview('approved')}>Approve (mock)</button></>:<button type="button" className="rounded border border-light-outline-variant px-4 py-2" onClick={()=>setReview('pending')}>Reset demonstration</button>}</div><p className="text-xs text-light-outline">Local UI state only; no real schedule changes.</p></section>
+  </div>;
 };

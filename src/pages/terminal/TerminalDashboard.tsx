@@ -138,7 +138,7 @@ export const TerminalDashboard: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            {['Jetty B-01', 'Jetty B-02', 'Jetty B-03', 'Jetty B-04'].map((berth) => {
+            {['Jetty B-01', 'Jetty B-02', 'Jetty B-03', 'Jetty B-04', 'Jetty B-05'].map((berth) => {
               const slots = OPTIMIZED_SCHEDULE.slots.filter((s) => s.berth === berth);
               return (
                 <div key={berth} className="grid grid-cols-12 items-center gap-3">
