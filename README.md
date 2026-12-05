@@ -3,7 +3,7 @@
 **Aethermind 2026 National Innovation Challenge — Preliminary Round Frontend-Only UI Prototype**
 
 - **Problem Track:** Industry and Enterprise Automation
-- **Target SDGs:** SDG 8.2, SDG 9.1, and SDG 9.4
+- **Target SDGs:** SDG 8.2
 - **Prototype Scope:** Static, frontend-only UI demonstration using hardcoded illustrative mock data.
 
 ---
